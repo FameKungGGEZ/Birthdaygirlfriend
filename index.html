@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 52nd Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Fredoka:wght@400;500;600;700&family=Mali:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+<!-- ============== OPENING CINEMATIC ============== -->
+<div id="opening-scene" class="opening-scene">
+  <div class="opening-bg"></div>
+  <div class="opening-vignette"></div>
+  <div class="opening-rays"></div>
+  <div class="opening-bokeh">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="opening-particles" id="opening-particles"></div>
+  <div class="opening-petals" id="opening-petals"></div>
+  <div class="opening-stars" id="opening-stars"></div>
+  <div class="proposal-stage" id="proposal-stage">
+    <!-- Proposals injected by JS -->
+  </div>
+  <div class="opening-frame"></div>
+  <div class="opening-skip" id="opening-skip">ข้าม ▶</div>
+</div>
+
+<!-- ============== MAIN HOMEPAGE ============== -->
+<main id="main-site" class="main-site hidden">
+
+  <!-- Background Layers -->
+  <div class="bg-layer bg-sky"></div>
+  <div class="bg-layer bg-sun"></div>
+  <div class="bg-layer bg-rays"></div>
+  <div class="bg-layer bg-clouds">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+  </div>
+  <!-- Floating envelopes that rotate as you scroll -->
+  <div class="bg-layer bg-floating-envelopes" id="bgFloatingEnvelopes" aria-hidden="true"></div>
+  <!-- Shooting-star photos (visible in dark mode) -->
+  <div class="bg-layer bg-shooting-stars" id="bgShootingStars" aria-hidden="true"></div>
+  <div class="bg-layer bg-trees-far">
+    <svg viewBox="0 0 1920 600" preserveAspectRatio="none" class="tree-svg">
+      <defs>
+        <linearGradient id="treeFar" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#9ed8a4"/>
+          <stop offset="100%" stop-color="#6ab777"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,600 L0,400 Q120,300 240,380 Q360,260 480,360 Q600,240 720,360 Q840,280 960,370 Q1080,260 1200,370 Q1320,280 1440,360 Q1560,260 1680,370 Q1800,290 1920,380 L1920,600 Z" fill="url(#treeFar)"/>
+    </svg>
+  </div>
+  <div class="bg-layer bg-trees-near">
+    <svg viewBox="0 0 1920 700" preserveAspectRatio="none" class="tree-svg">
+      <defs>
+        <linearGradient id="treeNear" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#7cc28a"/>
+          <stop offset="100%" stop-color="#3f8f55"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,700 L0,520 Q80,360 200,460 Q300,300 420,440 Q540,320 660,440 Q780,300 900,440 Q1020,320 1140,440 Q1260,320 1380,440 Q1500,320 1620,440 Q1740,340 1860,440 Q1900,400 1920,420 L1920,700 Z" fill="url(#treeNear)"/>
+    </svg>
+  </div>
+  <div class="bg-layer bg-grass"></div>
+  <div class="bg-layer bg-petals" id="petals"></div>
+  <div class="bg-layer bg-fireflies" id="fireflies"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-title" id="site-title">A Love Story</div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="theme-toggle" title="สลับโหมดสว่าง/มืด" aria-label="theme">
+        <svg id="themeIconLight" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg id="themeIconDark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="icon-btn" id="music-toggle" title="เปิด/ปิดเพลง">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </button>
+      <button class="icon-btn" id="settings-btn" title="ตั้งค่า">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Single horizontal scene -->
+  <section class="scene">
+
+    <!-- Dotted curved path (SVG) -->
+    <svg class="path-svg" viewBox="0 0 1920 700" preserveAspectRatio="none">
+      <defs>
+        <filter id="pathGlow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path id="lovePath"
+            d="M 220 540 Q 500 380 760 480 Q 960 560 1160 480 Q 1420 380 1700 540"
+            stroke="#ffb3c8" stroke-width="4" stroke-dasharray="2 14" fill="none"
+            stroke-linecap="round" filter="url(#pathGlow)"/>
+    </svg>
+
+    <!-- LEFT — School couple -->
+    <div class="char-block char-left" id="charLeft">
+      <div class="char-glow"></div>
+      <img id="img-school" class="char-img tilt-left" src="" alt="School Couple"/>
+      <div class="char-placeholder" id="ph-school">
+        <span>อัพโหลดรูปคู่ชุดนักเรียน</span>
+      </div>
+      <div class="char-label" id="label-school">เริ่มต้นที่โรงเรียน</div>
+    </div>
+
+    <!-- CENTER — Cake & timeline -->
+    <div class="center-block">
+      <div class="cake-wrap" id="cakeWrap" role="button" tabindex="0" aria-label="กดเค้กเพื่อเป่าเทียน">
+        <div class="cake-particles" id="cakeParticles"></div>
+        <div class="cake">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-mid"></div>
+          <div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <div class="cake-glow"></div>
+        <div class="cake-hint" id="cakeHint">🎂 กดเพื่ออวยพรวันเกิด</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-card">
+          <div class="tl-tape"></div>
+          <div class="tl-title" id="firstTalkLabel">FIRST CONVERSATION</div>
+          <div class="tl-date" id="firstTalkDate">Friday 13 April 2025 · 16:49</div>
+          <div class="tl-counter" id="firstTalkCounter">— — —</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-tape tape-pink"></div>
+          <div class="tl-title" id="relStartLabel">RELATIONSHIP START</div>
+          <div class="tl-date" id="relStartDate">26 September 2025</div>
+          <div class="tl-counter" id="relStartCounter">— — —</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — Wedding couple -->
+    <div class="char-block char-right" id="charRight">
+      <div class="char-glow strong"></div>
+      <div class="future-days" id="futureDays">??? Days</div>
+      <img id="img-wedding" class="char-img tilt-right" src="" alt="Wedding Couple"/>
+      <div class="char-placeholder" id="ph-wedding">
+        <span>อัพโหลดรูปคู่ชุดแต่งงาน</span>
+      </div>
+      <div class="char-label" id="label-wedding">เดินไปด้วยกันตลอดไป</div>
+    </div>
+  </section>
+
+  <!-- Album section -->
+  <section class="albums-section">
+    <h2 class="albums-title" id="albumsTitle">📖 Memory Scrapbook</h2>
+    <div class="albums-grid" id="albumsGrid">
+      <!-- Albums injected by JS -->
+    </div>
+  </section>
+
+  <!-- Envelope reveal — scroll down past the albums to open -->
+  <section class="envelope-section" id="envelopeSection">
+    <div class="envelope-prompt" id="envelopePrompt">
+      <div class="env-prompt-deco">⋆˙⟡♡</div>
+      <div class="env-prompt-title">There's a letter for you...</div>
+      <div class="env-prompt-sub">เลื่อนลงมาเพื่อเปิดดู</div>
+      <div class="env-prompt-arrow">⬇</div>
+    </div>
+  </section>
+
+  <!-- Envelope flying overlay (appears once user scrolls into envelope section) -->
+  <div class="env-overlay" id="envOverlay" aria-hidden="true">
+    <div class="env-overlay-darkness"></div>
+    <div class="env-overlay-particles" id="envOverlayParticles"></div>
+    <div class="env-overlay-stage" id="envelopeStage">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter" id="envLetter">
+          <div class="env-letter-deco"></div>
+          <h3 class="env-letter-title">My Dearest 💌</h3>
+          <p class="env-letter-body" id="envLetterBody"></p>
+          <div class="env-letter-sign">— Always yours</div>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">♥</div>
+      </div>
+    </div>
+    <div class="env-overlay-close" id="envOverlayClose">แตะที่ใดก็ได้เพื่อปิด ✕</div>
+  </div>
+
+  <footer class="site-footer" id="siteFooter">
+    “We started as students, made memories together,<br/>and are slowly walking toward forever.”
+  </footer>
+</main>
+
+<!-- ============== HAPPY BIRTHDAY OVERLAY ============== -->
+<div class="hbd-overlay" id="hbdOverlay" aria-hidden="true">
+  <div class="hbd-darkness"></div>
+  <div class="hbd-particles" id="hbdParticles"></div>
+  <div class="hbd-cake-stage" id="hbdCakeStage">
+    <div class="hbd-headline" id="hbdHeadline">Happy Birthday <span class="hbd-year">17</span> Year</div>
+    <div class="hbd-cake">
+      <div class="hbd-candles">
+        <div class="hbd-candle"><div class="hbd-flame" data-flame="1"></div></div>
+        <div class="hbd-candle"><div class="hbd-flame" data-flame="2"></div></div>
+      </div>
+      <div class="hbd-cake-top"></div>
+      <div class="hbd-cake-mid"></div>
+      <div class="hbd-cake-bottom"></div>
+      <div class="hbd-cake-plate"></div>
+      <div class="hbd-candle-glow"></div>
+    </div>
+    <div class="hbd-sub">แตะที่ใดก็ได้เพื่อปิด · เพลงจะเล่น 1 นาที</div>
+  </div>
+  <audio id="hbdAudio" preload="auto"></audio>
+</div>
+
+<!-- ============== ALBUM VIEWER MODAL ============== -->
+<div class="modal" id="albumModal">
+  <div class="modal-backdrop" data-close="albumModal"></div>
+  <div class="modal-card album-viewer">
+    <button class="modal-close" data-close="albumModal">×</button>
+    <h3 id="albumViewerTitle">Album</h3>
+    <div class="album-viewer-grid" id="albumViewerGrid"></div>
+    <div class="album-locked-msg hidden" id="albumLockedMsg">
+      <div class="lock-big">🔒</div>
+      <h4>This memory has not happened yet.</h4>
+      <p>เก็บความทรงจำนี้ไว้สำหรับวันข้างหน้า ✨</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============== ADMIN DASHBOARD ============== -->
+<div class="modal admin-modal" id="adminModal">
+  <div class="modal-backdrop" data-close="adminModal"></div>
+  <div class="modal-card admin-card">
+    <button class="modal-close" data-close="adminModal">×</button>
+    <div class="admin-header">
+      <h2>⚙️ Admin Dashboard</h2>
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="texts">ข้อความ</button>
+        <button class="tab-btn" data-tab="images">รูปภาพหลัก</button>
+        <button class="tab-btn" data-tab="proposals">51 Memories</button>
+        <button class="tab-btn" data-tab="albums">อัลบั้ม</button>
+        <button class="tab-btn" data-tab="visual">ธีม / เอฟเฟกต์</button>
+        <button class="tab-btn" data-tab="music">เพลง</button>
+        <button class="tab-btn" data-tab="data">บันทึก / รีเซ็ต</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- TAB: TEXTS -->
+      <div class="tab-pane active" data-pane="texts">
+        <div class="grid-2">
+          <label>ชื่อเว็บ (ด้านบน)
+            <input data-key="siteTitle" placeholder="A Love Story"/>
+          </label>
+          <label>อายุบนเค้ก
+            <input data-key="cakeAge" placeholder="17"/>
+          </label>
+          <label>ป้ายฝั่งซ้าย
+            <input data-key="leftLabel" placeholder="เริ่มต้นที่โรงเรียน"/>
+          </label>
+          <label>ป้ายฝั่งขวา
+            <input data-key="rightLabel" placeholder="เดินไปด้วยกันตลอดไป"/>
+          </label>
+          <label>หัวข้อ FIRST CONVERSATION
+            <input data-key="firstTalkLabel"/>
+          </label>
+          <label>วันที่ FIRST CONVERSATION (ISO เช่น 2025-04-13T16:49)
+            <input data-key="firstTalkISO" placeholder="2025-04-13T16:49"/>
+          </label>
+          <label>ข้อความวันที่ FIRST CONVERSATION
+            <input data-key="firstTalkDate"/>
+          </label>
+          <label>หัวข้อ RELATIONSHIP START
+            <input data-key="relStartLabel"/>
+          </label>
+          <label>วันที่ RELATIONSHIP START (ISO เช่น 2025-09-26)
+            <input data-key="relStartISO" placeholder="2025-09-26"/>
+          </label>
+          <label>ข้อความวันที่ RELATIONSHIP START
+            <input data-key="relStartDate"/>
+          </label>
+          <label>วันแต่งงาน (สำหรับนับถอยหลัง ISO ถ้าตั้ง)
+            <input data-key="weddingISO" placeholder="ปล่อยว่างเพื่อแสดง ??? Days"/>
+          </label>
+          <label>หัวข้อ Album
+            <input data-key="albumsTitle"/>
+          </label>
+          <label class="full">Footer
+            <textarea data-key="footerText" rows="2"></textarea>
+          </label>
+          <label class="full">ข้อความ Proposal #51 (หัว)
+            <input data-key="finalTitle"/>
+          </label>
+          <label class="full">ข้อความ Proposal #51 (รอง)
+            <input data-key="finalSubtitle"/>
+          </label>
+          <label class="full">ข้อความซองจดหมาย (จะปรากฏเมื่อเลื่อนลงมาเปิดซอง — เว้นบรรทัดด้วย Enter)
+            <textarea data-key="envelopeMessage" rows="4"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB: IMAGES -->
+      <div class="tab-pane" data-pane="images">
+        <div class="img-row">
+          <div class="img-slot">
+            <div class="img-slot-label">รูปคู่ชุดนักเรียน (PNG พื้นหลังโปร่ง)</div>
+            <div class="img-slot-preview" id="prevSchool"></div>
+            <input type="file" accept="image/*" data-imgkey="schoolImg"/>
+            <button class="btn-ghost" data-clear="schoolImg">ลบรูป</button>
+          </div>
+          <div class="img-slot">
+            <div class="img-slot-label">รูปคู่ชุดแต่งงาน (PNG พื้นหลังโปร่ง)</div>
+            <div class="img-slot-preview" id="prevWedding"></div>
+            <input type="file" accept="image/*" data-imgkey="weddingImg"/>
+            <button class="btn-ghost" data-clear="weddingImg">ลบรูป</button>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:14px">พื้นหลังในหน้าหลักถูกล็อกเป็นฉากธรรมชาติ — ไม่สามารถเปลี่ยนได้</p>
+      </div>
+
+      <!-- TAB: PROPOSALS -->
+      <div class="tab-pane" data-pane="proposals">
+        <div class="proposals-info">
+          <p>แก้ไขรูป + วันที่ + ข้อความของแต่ละวัน (Day 1 → Day 50 รัวเร็ว, Day 51 = Final ขอแต่งงาน) — รูปจะถูกใช้เป็นภาพหลักในตอนเปิดเว็บ</p>
+          <button class="btn-primary" id="proposalAddDefaults">เติมรูป+วันตั้งต้นที่หายไป</button>
+        </div>
+        <div class="proposals-edit-grid" id="proposalsEditGrid"></div>
+      </div>
+
+      <!-- TAB: ALBUMS -->
+      <div class="tab-pane" data-pane="albums">
+        <div class="album-toolbar">
+          <button class="btn-primary" id="albumAdd">＋ เพิ่มอัลบั้ม</button>
+        </div>
+        <div class="albums-edit-list" id="albumsEditList"></div>
+      </div>
+
+      <!-- TAB: VISUAL -->
+      <div class="tab-pane" data-pane="visual">
+        <div class="grid-2">
+          <label>โทนสีหลัก (ชมพู)
+            <input type="color" data-key="colorPrimary" value="#ff8fb1"/>
+          </label>
+          <label>โทนสีรอง (ทอง/ส้มอบอุ่น)
+            <input type="color" data-key="colorAccent" value="#ffd29a"/>
+          </label>
+          <label>ความเข้มแสงเรือง (0-1)
+            <input type="range" min="0" max="1" step="0.05" data-key="glowIntensity"/>
+          </label>
+          <label>ความเร็วอนิเมชัน (0.3 - 2)
+            <input type="range" min="0.3" max="2" step="0.1" data-key="animSpeed"/>
+          </label>
+          <label>จำนวนกลีบดอกไม้ลอย
+            <input type="number" min="0" max="120" data-key="petalCount"/>
+          </label>
+          <label>จำนวนหิ่งห้อย
+            <input type="number" min="0" max="120" data-key="fireflyCount"/>
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB: MUSIC -->
+      <div class="tab-pane" data-pane="music">
+        <div class="grid-2">
+          <label class="full">เพลงพื้นหลัง (mp3/m4a) — มีไฟล์เริ่มต้นในโปรเจกต์อยู่แล้ว
+            <input type="file" accept="audio/*" id="musicUpload"/>
+          </label>
+          <label class="full">เพลง Happy Birthday (เล่น 1 นาทีเมื่อกดเค้ก)
+            <input type="file" accept="audio/*" id="hbdUpload"/>
+          </label>
+          <label>ความดังเพลง
+            <input type="range" min="0" max="1" step="0.05" data-key="musicVolume"/>
+          </label>
+          <label>เปิดเพลงอัตโนมัติเมื่อเข้าเว็บ
+            <select data-key="musicAutoplay"><option value="yes">เปิด</option><option value="no">ปิด</option></select>
+          </label>
+        </div>
+        <audio id="bgm" loop></audio>
+      </div>
+
+      <!-- TAB: DATA -->
+      <div class="tab-pane" data-pane="data">
+        <div class="data-actions">
+          <button class="btn-primary" id="dataExport">⬇ Export ข้อมูลทั้งหมด (JSON)</button>
+          <label class="btn-primary as-label">⬆ Import จากไฟล์ JSON
+            <input type="file" id="dataImport" accept="application/json" hidden/>
+          </label>
+          <button class="btn-danger" id="dataReset">🗑 รีเซ็ตทุกอย่างกลับค่าเริ่มต้น</button>
+          <button class="btn-ghost" id="replayOpening">▶ เล่น Opening อีกครั้ง</button>
+        </div>
+        <p class="hint">ข้อมูลทั้งหมดบันทึกในเครื่องของคุณ (LocalStorage) — ส่งออกไฟล์เพื่อย้ายเครื่อง</p>
+      </div>
+
+    </div>
+
+    <div class="admin-footer">
+      <span class="saved-tag" id="savedTag">บันทึกอัตโนมัติ ✓</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/proposals.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/albums.js"></script>
+<script src="js/envelope.js"></script>
+<script src="js/birthday.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
